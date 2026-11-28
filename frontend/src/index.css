@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-sky-soft: #78C0E0;
+  --color-mint-fresh: #B3DEC1;
+  --color-gray-warm: #E3E3E3;
+  --color-rose-blush: #DBABB1;
+  --color-cyan-vivid: #2DC7FF;
+  --color-blue-bright: #00ABE7;
+
+  --color-light-bg: #FAFBFC;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-alt: #F4F6F8;
+  --color-light-border: #E1E5EA;
+  --color-light-text: #1A1D23;
+  --color-light-text-muted: #5B6472;
+
+  --color-dark-bg: #0A0B0E;
+  --color-dark-surface: #14161C;
+  --color-dark-surface-alt: #1B1E26;
+  --color-dark-border: #2A2E39;
+  --color-dark-text: #F2F4F7;
+  --color-dark-text-muted: #8892A6;
+
+  --color-dark-sky: #4FAFD4;
+  --color-dark-mint: #7FC49A;
+  --color-dark-rose: #B88A90;
+  --color-dark-cyan: #1FA8DB;
+  --color-dark-blue: #008FC4;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::selection {
+  background-color: var(--color-cyan-vivid);
+  color: white;
+}
+
+.dark ::selection {
+  background-color: var(--color-dark-cyan);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gray-warm);
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-sky-soft);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--color-dark-border);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-dark-sky);
+}

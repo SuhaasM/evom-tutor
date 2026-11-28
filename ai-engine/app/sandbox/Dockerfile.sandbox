@@ -1,0 +1,47 @@
+FROM python:3.12-slim-bookworm
+
+LABEL org.opencontainers.image.title="Code Optimization Tutor Sandbox"
+LABEL org.opencontainers.image.description="Isolated execution environment for student code submissions."
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+        coreutils \
+        procps \
+        g++ \
+        gcc \
+        libc6-dev \
+        openjdk-17-jdk-headless \
+        nodejs \
+        npm \
+        rustc \
+        cargo \
+        golang-go \
+ && apt-get clean \
+ && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+
+RUN groupadd --gid 1000 sandbox \
+ && useradd --uid 1000 --gid 1000 --no-create-home --shell /usr/sbin/nologin sandbox
+
+RUN mkdir -p /sandbox /tmp_sandbox \
+ && chown -R sandbox:sandbox /sandbox /tmp_sandbox \
+ && chmod 1777 /tmp_sandbox
+
+WORKDIR /sandbox
+
+COPY --chown=sandbox:sandbox harness.py /sandbox/harness.py
+
+RUN chmod 0555 /sandbox/harness.py \
+ && python3 -m compileall -q /sandbox
+
+USER sandbox:sandbox
+
+ENV HOME=/tmp_sandbox
+ENV TMPDIR=/tmp_sandbox
+ENV PYTHONPATH=/sandbox
+
+CMD ["python3", "/sandbox/harness.py"]

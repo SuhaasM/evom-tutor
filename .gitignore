@@ -1,0 +1,53 @@
+# =============================================================================
+# EVOM Tutor — repository-wide .gitignore
+# Covers ai-engine (Python/FastAPI), core-backend (Spring Boot/Maven),
+# and frontend (Vite/React).
+# =============================================================================
+
+# --- Secrets & local environment ---------------------------------------------
+# Real credentials must never be committed. Keep the *.example templates instead.
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+
+# --- Python (ai-engine) -------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.log
+
+# --- Java / Maven (core-backend) ---------------------------------------------
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+!.mvn/wrapper/*.jar
+.mvn/timing.properties
+
+# --- Node / Vite (frontend) ---------------------------------------------------
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# --- IDE / OS -----------------------------------------------------------------
+.idea/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+Thumbs.db
