@@ -186,6 +186,7 @@ const WorkspacePanel = forwardRef(function WorkspacePanel(
 
   const [activeTab, setActiveTab] = useState('editor')
   const [problemOpen, setProblemOpen] = useState(true)
+  const [drawerMinimized, setDrawerMinimized] = useState(false)
   const [, forceEditorRefresh] = useState(0)
 
   useImperativeHandle(ref, () => ({
@@ -196,6 +197,7 @@ const WorkspacePanel = forwardRef(function WorkspacePanel(
       }
     },
     triggerHighlight: () => {
+      setDrawerMinimized(false)
       if (drawerMode === 'idle') {
         setDrawerOpen(true)
       }
@@ -207,6 +209,7 @@ const WorkspacePanel = forwardRef(function WorkspacePanel(
     const currentCode = payload?.code ?? code ?? ''
     const codeToRun = buildExecutableSource(currentCode, activeProblem)
     if (setDrawerOpen) setDrawerOpen(true)
+    setDrawerMinimized(false)
     if (setDrawerMode) setDrawerMode('loading')
     setAnalysis(null)
     setTelemetry(null)
@@ -420,6 +423,8 @@ const WorkspacePanel = forwardRef(function WorkspacePanel(
             onRequestRun={() => runSequence({})}
             telemetry={telemetry}
             analysis={analysis}
+            minimized={drawerMinimized}
+            onToggleMinimized={() => setDrawerMinimized((value) => !value)}
           />
         </div>
       )}

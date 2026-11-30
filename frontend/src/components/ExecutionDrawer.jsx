@@ -10,9 +10,9 @@ import {
   TrendingDown,
   AlertTriangle,
   Lightbulb,
+  ChevronDown,
   ChevronUp,
   CheckCircle2,
-  Minus,
 } from 'lucide-react'
 
 // Sub-millisecond runs round to 0ms — surface the raw microsecond reading instead.
@@ -43,6 +43,8 @@ export default function ExecutionDrawer({
   onRequestRun,
   telemetry,
   analysis,
+  minimized = false,
+  onToggleMinimized,
 }) {
   const [tipIndex, setTipIndex] = useState(0)
   const [highlightFlash, setHighlightFlash] = useState(0)
@@ -119,8 +121,8 @@ export default function ExecutionDrawer({
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 520, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 360, damping: 38, mass: 0.85 }}
-          className="relative mx-auto w-full
-                     max-h-[460px] min-h-[300px]
+          className={`relative mx-auto w-full
+                     ${minimized ? 'max-h-[72px] min-h-[64px]' : 'max-h-[460px] min-h-[300px]'}
                      flex flex-col
                      rounded-t-3xl
                      bg-light-surface/95 dark:bg-dark-surface/95
@@ -128,7 +130,7 @@ export default function ExecutionDrawer({
                      border border-b-0 border-light-border/60 dark:border-dark-border/60
                      shadow-[0_-12px_40px_rgba(34,211,238,0.08)] dark:shadow-[0_-16px_56px_rgba(8,145,178,0.2)]
                      ring-1 ring-inset ring-white/60 dark:ring-white/5
-                     overflow-hidden"
+                     overflow-hidden`}
         >
           {highlightFlash && (
             <motion.div
@@ -145,15 +147,19 @@ export default function ExecutionDrawer({
                           border-b border-light-border/40 dark:border-dark-border/40">
             <div className="flex items-center gap-3">
               <button
-                onClick={onClose}
+                onClick={onToggleMinimized}
                 className="flex items-center justify-center w-8 h-8 rounded-lg
                            text-light-text-muted dark:text-dark-text-muted
                            hover:bg-light-surface-alt/80 dark:hover:bg-dark-surface-alt/80
                            hover:text-light-text dark:hover:text-dark-text
                            transition-colors"
-                aria-label="Minimize drawer"
+                aria-label={minimized ? 'Expand analysis panel' : 'Minimize analysis panel'}
+                aria-expanded={!minimized}
+                title={minimized ? 'Expand analysis panel' : 'Minimize analysis panel'}
               >
-                <Minus className="w-4 h-4" strokeWidth={2.4} />
+                {minimized
+                  ? <ChevronUp className="w-4 h-4" strokeWidth={2.4} />
+                  : <ChevronDown className="w-4 h-4" strokeWidth={2.4} />}
               </button>
               <div className="flex flex-col">
                 <div className="flex items-center gap-2">
@@ -218,7 +224,7 @@ export default function ExecutionDrawer({
             </div>
           </div>
 
-          <div className="relative flex-1 overflow-y-auto px-5 py-4">
+          {!minimized && <div className="relative flex-1 overflow-y-auto px-5 py-4">
             {mode === 'loading' ? (
               <div className="flex flex-col items-center justify-center h-full text-center gap-5">
                 <div className="relative w-20 h-20">
@@ -462,7 +468,7 @@ export default function ExecutionDrawer({
                 </section>
               </div>
             )}
-          </div>
+          </div>}
         </motion.div>
       )}
     </AnimatePresence>
